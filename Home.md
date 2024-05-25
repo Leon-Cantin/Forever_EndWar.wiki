@@ -1,6 +1,6 @@
 Welcome to the Forever_EndWar wiki!
 
 ## Windowed
-[GAME_PATH]\OfGame\Config\PCOfEngine.ini
-Search for the section [WinDrv.WindowsClient]
-StartupFullscreen=False
+1-[GAME_PATH]\OfGame\Config\PCOfEngine.ini
+2-Search for the section [WinDrv.WindowsClient]
+3-StartupFullscreen=False
