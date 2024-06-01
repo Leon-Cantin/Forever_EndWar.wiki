@@ -19,3 +19,5 @@ Useful filter to view traffic in wireshark:
 `( ip.src == 192.168.1.102 && udp.port == 53 )|| ip.dst==203.132.25.38 || ip.src==203.132.25.38`
 
 Those 3 domain names are referenced in the same place in the code.
+
+A local DNS file can be modified to redirect the game to another server.
