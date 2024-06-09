@@ -21,3 +21,5 @@ Useful filter to view traffic in wireshark:
 Those 3 domain names are referenced in the same place in the code.
 
 A local DNS file can be modified to redirect the game to another server.
+
+The function at 0x11b4dc50 bdIPDiscoveryClient::startDiscovery is the one sending sending the first 3 bytes 0x1c0200 (0x1x0002)
