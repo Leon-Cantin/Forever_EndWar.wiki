@@ -22,4 +22,8 @@ Those 3 domain names are referenced in the same place in the code.
 
 A local DNS file can be modified to redirect the game to another server.
 
-The function at 0x11b4dc50 bdIPDiscoveryClient::startDiscovery is the one sending sending the first 3 bytes 0x1c0200 (0x1x0002)
+The function at 0x11b4dc50 bdIPDiscoveryClient::startDiscovery is the one sending sending the first 3 bytes 0x1c0200 (0x1x0002) then the pump function retries.
+
+* bdNetImpl::Pump tries to resolve and test the NAT of all 3 FQDN added.
+ * bdIPDiscoveryClient::Pump tries up to 5 time to discover the IP. The server contacted should send a packet that looks like this:
+| 1 byte of something | 2 bytes that could be the number 2 | 4 bytes IP |
