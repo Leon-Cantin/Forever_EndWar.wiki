@@ -27,3 +27,14 @@ The function at 0x11b4dc50 bdIPDiscoveryClient::startDiscovery is the one sendin
 * bdNetImpl::Pump tries to resolve and test the NAT of all 3 FQDN added.
  * bdIPDiscoveryClient::Pump tries up to 5 time to discover the IP. The server contacted should send a packet that looks like this:
 | 1 byte of something | 2 bytes that could be the number 2 | 4 bytes IP |
+
+There are other interesting FQDN the game tries to contact
+* lb-lsg-prod.ubisoft.com (203.132.25.36)
+* gconnect.ubi.com (203.132.26.155)
+* lb-agora.ubisoft.com (203.132.25.35)
+
+gconnect.ubi.com seems to be used to get a file through HTTP containing:
+
+`lb-agora.ubisoft.com:3081https://secure.ubi.com/login/CreateUser.aspx?lang=%sUGC_ENDWAR_PCsecure.ubi.com443https://secure.ubi.com/gatorservice/AuthenticationServiceSSL.svchttps://secure.ubi.com/gatorservice/ConfigService.svchttps://secure.ubi.com/gatorservice/ContentService.svcsecure.ubi.com443https://gatorservice.ubi.com/TransferService.svchttps://secure.ubi.com/gatorservice/GatorUserService.svclb-lsg-prod.ubisoft.com:3103lb-endwar-prod.ubisoft.com:3103lb-agora.ubisoft.com:30810x27980x2798ENDWARPCPL-TCX_F-TCX_SF-TCXPCuts.ubi.com80GAMEuts.ubi.com80`
+
+This contains lb-agora.ubisoft.com and lb-lsg-prod.ubisoft.com which the game then tries to resolve but only tries to contact lb-agora.ubisoft.com for some reasons over TCP. This is the next thing to investigate.
