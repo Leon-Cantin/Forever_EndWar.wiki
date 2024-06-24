@@ -42,6 +42,6 @@ The game tries to resolve **gconnect.ubi.com (203.132.26.155)** to fetch a file 
 
 This file contains a few FQDN that the game tries to resolve
 * lb-lsg-prod.ubisoft.com (203.132.25.36)
-* lb-agora.ubisoft.com (203.132.25.35)
+* lb-agora.ubisoft.com (203.132.25.35) port 3081
 
 Only tries to contact lb-agora.ubisoft.com for some reasons over TCP. This is the next thing to investigate.
