@@ -121,7 +121,7 @@ This file contains a few FQDN that the game tries to resolve
 * lb-lsg-prod.ubisoft.com (203.132.25.36) port 3103
 * lb-agora.ubisoft.com (203.132.25.35) port 3081
 other FQDN of note though not yet seen queried:
-* lb-endwar-prod.ubisoft.com ([216.98.48.61) port 3103
+* lb-endwar-prod.ubisoft.com (216.98.48.61) port 3103
 
 Command to follow all of this in wireshark
 `ip.dst==203.132.26.155 || ip.dst==203.132.25.35 || ip.src==203.132.25.35 || ip.src==203.132.26.155  || ip.dst==203.132.25.36 ||ip.src==203.132.25.36`
