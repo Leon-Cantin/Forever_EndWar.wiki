@@ -48,3 +48,6 @@ Command to follow all of this in wireshark
 `ip.dst==203.132.26.155 || ip.dst==203.132.25.35 || ip.src==203.132.25.35 || ip.src==203.132.26.155  || ip.dst==203.132.25.36 ||ip.src==203.132.25.36`
 
 Only tries to contact lb-agora.ubisoft.com for some reasons over TCP. This is the next thing to investigate.
+
+### 20.Future
+There's a HMACSha1 key with it's size inside of the bdNatTraversalClient object. It is needed to sign some of the packets.
