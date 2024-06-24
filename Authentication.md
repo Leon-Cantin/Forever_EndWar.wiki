@@ -6,21 +6,26 @@ The first screen asks for a CD-Key. Right now you can get one from the Uplay ver
 Format: XXX-XXXX-XXXX-XXXX-XXXX
 
 ## 2. Log-in
-When you hit log in, listening in wireshark you can see 3 DNS trying to be resolved.
+### 1. Initial resolve
+When you hit log-in the game tries to resolve these 3 hostnames to try and fetch the IP of some server.
 * stun.ncsa.ubi.com
 * stun.emea.ubi.com
 * stun.apac.ubi.com
 
 They resolve to the ip **203.132.25.38** which is not responding anymore.
 
+Those 3 domain names are referenced in the same place in the code.
+
+A local DNS file can be modified to redirect the game to another server.
+
+### checking DNS resolves
 You can check your DNS cache with `ipconfig /displaydns` and you can clear it with `ipconfig /flushdns`
 
 Useful filter to view traffic in wireshark:
 `( ip.src == 192.168.1.102 && udp.port == 53 )|| ip.dst==203.132.25.38 || ip.src==203.132.25.38`
 
-Those 3 domain names are referenced in the same place in the code.
-
-A local DNS file can be modified to redirect the game to another server.
+### 2.Getting some IP
+An exchange happen between those servers and the client to get some IP and test the NAT
 
 The function at 0x11b4dc50 bdIPDiscoveryClient::startDiscovery is the one sending sending the first 3 bytes 0x1c0200 (0x1x0002) then the pump function retries.
 
@@ -28,13 +33,15 @@ The function at 0x11b4dc50 bdIPDiscoveryClient::startDiscovery is the one sendin
  * bdIPDiscoveryClient::Pump tries up to 5 time to discover the IP. The server contacted should send a packet that looks like this:
 | 1 byte of something | 2 bytes that could be the number 2 | 4 bytes IP |
 
-There are other interesting FQDN the game tries to contact
-* lb-lsg-prod.ubisoft.com (203.132.25.36)
-* gconnect.ubi.com (203.132.26.155)
-* lb-agora.ubisoft.com (203.132.25.35)
+The client keeps on sending keep alives then.
 
-gconnect.ubi.com seems to be used to get a file through HTTP containing:
+### 3.Getting some more servers
+The game tries to resolve **gconnect.ubi.com (203.132.26.155)** to fetch a file through http containing:
 
 `lb-agora.ubisoft.com:3081https://secure.ubi.com/login/CreateUser.aspx?lang=%sUGC_ENDWAR_PCsecure.ubi.com443https://secure.ubi.com/gatorservice/AuthenticationServiceSSL.svchttps://secure.ubi.com/gatorservice/ConfigService.svchttps://secure.ubi.com/gatorservice/ContentService.svcsecure.ubi.com443https://gatorservice.ubi.com/TransferService.svchttps://secure.ubi.com/gatorservice/GatorUserService.svclb-lsg-prod.ubisoft.com:3103lb-endwar-prod.ubisoft.com:3103lb-agora.ubisoft.com:30810x27980x2798ENDWARPCPL-TCX_F-TCX_SF-TCXPCuts.ubi.com80GAMEuts.ubi.com80`
 
-This contains lb-agora.ubisoft.com and lb-lsg-prod.ubisoft.com which the game then tries to resolve but only tries to contact lb-agora.ubisoft.com for some reasons over TCP. This is the next thing to investigate.
+This file contains a few FQDN that the game tries to resolve
+* lb-lsg-prod.ubisoft.com (203.132.25.36)
+* lb-agora.ubisoft.com (203.132.25.35)
+
+Only tries to contact lb-agora.ubisoft.com for some reasons over TCP. This is the next thing to investigate.
