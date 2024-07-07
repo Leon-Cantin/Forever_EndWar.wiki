@@ -133,7 +133,7 @@ Only tries to contact lb-agora.ubisoft.com for some reasons over TCP. This is th
 The first authentication step is to connect to every server and close the connection.
 
 ### 5. Authentication
-The game sends 5 bytes to lb-agora.ubisoft.com and then waits for the server to send back a certificate hashed with sha256 but there seems to be extra bits as the game expect the hash to be 256 bytes while a sha256 is 32 bytes.
+The game sends 5 bytes to lb-agora.ubisoft.com and then waits for the server to send back a certificate hashed with sha256 but there seems to be extra bits as the game expect the hash to be 256 bytes while a sha256 is 32 bytes. The hash part seems to be compared to the file signature.pub in some ways.
 
 ### 20.Future
 There's a HMACSha1 key with it's size inside of the bdNatTraversalClient object. It is needed to sign some of the packets.
